@@ -385,7 +385,7 @@ function openCard(o){
 // résumé lock: resume.enc is the PDF encrypted with AES-GCM (key from the password via PBKDF2).
 // The password is never stored on the site; without it the file is unreadable.
 function lockHTML(){return `<form class="gbf" id="lockf">
-   <label for="lockp">password</label><input id="lockp" type="password" autocomplete="off" required>
+   <label for="lockp">password</label><input id="lockp" type="password" inputmode="numeric" autocomplete="off" required>
    <button type="submit">unlock</button><p class="gbmsg" id="lockm" role="status"></p></form><div id="lockout"></div>`;}
 function lockInit(){const f=$('#lockf'),m=$('#lockm');
   f.addEventListener('submit',async e=>{e.preventDefault();m.textContent='unwrapping...';
