@@ -290,14 +290,14 @@ const SLOTS=[
  items:[{t:'PCEP – Certified Entry-Level Python Programmer',d:'Python Institute · October 2024',u:'https://verify.openedg.org/?id=t9Dd.6Noz.xrxU'},
   {t:'IT Specialist – Network Security',d:'Certiport · April 2025',u:'https://www.credly.com/users/angelina-huang.1b870b55'}]},
 {c:'B1',s:'ribs',n:'Résumé',f:'Ribs',t:'Résumé',d:'🔒 Recruiters, enter the password from my application to unlock my résumé.',lock:1},
-{c:'B2',s:'potato',n:'About Me',f:'Japanese Sweet Potato',t:'About Me',empty:1},
-{c:'B3',s:'cookie',n:'Fun Facts',f:'Frosted Sugar Cookies',t:'Fun Facts',empty:1},
+{c:'B2',s:'potato',n:'Coming Soon',f:'Japanese Sweet Potato',out:1},
+{c:'B3',s:'cookie',n:'Coming Soon',f:'Frosted Sugar Cookies',out:1},
 {c:'B4',s:'tiramisu',n:'Coming Soon',f:'Tiramisu',out:1},
 {c:'C1',s:'tenders',n:'Say Hi',f:'Chicken Tenders',t:"Let's Be Friends",d:'Come say hi.',
  items:[{t:'Email',d:'angelina.huang@rice.edu'},{t:'LinkedIn',d:'angelinahuang-',u:'https://www.linkedin.com/in/angelinahuang-'},{t:'Instagram',d:'@_angelina_huang_',u:'https://www.instagram.com/_angelina_huang_/'},
   {t:'Beli',d:'@hangryangelina',u:'https://beliapp.co/profile/hangryangelina'},
   {t:'Food Instagram',d:'@phatangelina',u:'https://www.instagram.com/phatangelina/'}]},
-{c:'C2',s:'fries',n:'Sidequests',f:"Chester's Hot Fries",t:'Sidequests',d:'My hobbies, aka the things I do outside of class. Pick one.',
+{c:'C2',s:'fries',n:'Swimming',f:"Chester's Hot Fries",t:'Swimming',direct:1,
  sq:[{k:'swim',t:'Swimming',
   intro:"I've been competitively swimming for over a decade. I committed to swim at Rice University. Before that, Highland Park High School and the Dallas Mustangs.",
   ev:[{t:'50 Backstroke',time:'25.65',lane:3,src:'vid/50-back.mp4',poster:'vid/50-back.jpg'},{t:'100 Backstroke',time:'55.00',lane:4,src:'vid/100-back.mp4',poster:'vid/100-back.jpg'},
@@ -375,6 +375,7 @@ function openCard(o){
    <button class="close" id="close">back to the machine</button></div>`;
   $('#wrapper').classList.add('on');
   $('#card').classList.remove('wide');
+  if(o.direct){openSq(o,o.sq[0]);msg.textContent='ENJOY!';return}
   if(o.sq)$('#card').querySelectorAll('.sqtile').forEach(b=>b.addEventListener('click',()=>openSq(o,o.sq[+b.dataset.sq])));
   if(o.gb)gbInit();
   if(o.rec)recInit();
@@ -468,8 +469,8 @@ function openSq(o,x){
    <h4>My Favorite Events</h4><div class="evs">${x.ev.map(v=>`<figure class="ev"><video src="${esc(v.src)}" poster="${esc(v.poster)}" controls muted playsinline preload="none"></video><figcaption><b>${esc(v.t)}${v.time?` · ${esc(v.time)}`:''}</b> ${esc(v.note||`I'm in lane ${v.lane}, the light green suit`)}</figcaption></figure>`).join('')}</div>
    <h4>In The News</h4><ul class="items">${x.links.map(i=>`<li><b>${esc(i.t)}</b><a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.d)}</a></li>`).join('')}</ul></div>
    <div class="polas">${Rt.join('')}</div></div>
-   <div class="body" style="padding-top:0"><button class="close" id="sqback">back to sidequests</button> <button class="close" id="close">back to the machine</button></div>`;
-  $('#sqback').addEventListener('click',()=>openCard(o));$('#sqback').focus({preventScroll:true});$('#card').scrollTop=0;
+   <div class="body" style="padding-top:0">${o.direct?'':'<button class="close" id="sqback">back to sidequests</button> '}<button class="close" id="close">back to the machine</button></div>`;
+  if(!o.direct)$('#sqback').addEventListener('click',()=>openCard(o));$(o.direct?'#close':'#sqback').focus({preventScroll:true});$('#card').scrollTop=0;
 }
 function closeCard(){$('#wrapper').classList.remove('on');entry='';showCode();msg.textContent='ENTER CODE';last?.focus?.();}
 $('#wrapper').addEventListener('click',e=>{if(e.target.id==='wrapper'||e.target.id==='close')closeCard();});
