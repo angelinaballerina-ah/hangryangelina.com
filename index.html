@@ -99,8 +99,9 @@ nav a:not(.logo){font-weight:800;text-decoration:none;padding:8px 4px;min-height
 .ipmenu{height:100%;display:flex;flex-direction:column;font-size:13px}
 .ipbar{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#fff,#dde7f6);border-bottom:2px solid #c3cfe8;padding:3px 8px;font-weight:900;font-size:12px}
 .batt{width:20px;height:9px;border:2px solid var(--line);border-radius:2px;background:linear-gradient(90deg,var(--mint) 70%,transparent 0)}
-.ipnow{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:8px}
-.ipnow .grille{width:84px;height:84px}
+.ipnow{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:8px}
+.ipnow .grille{width:64px;height:64px}
+.iptag{font-size:14px;font-weight:900;line-height:1.2;color:#3d4f7c;background:var(--butter);border-radius:8px;padding:3px 8px}
 .ipnow b{display:block;font-size:17px}.ipnow small{display:block;font-weight:700;color:#55658f}
 .ipnow em{font-style:normal;font-size:12px;font-weight:800;color:#c27b93}
 .wheel{position:relative;width:156px;height:156px;border-radius:50%;background:#fffafb;border:3px solid var(--line);box-shadow:inset 0 -4px 0 #f1dbe3}
@@ -115,7 +116,8 @@ nav a:not(.logo){font-weight:800;text-decoration:none;padding:8px 4px;min-height
 .playing .grille{animation:spin 3s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .radio{width:100%;text-align:left}
-.hint{display:none;margin:-6px 0 0;font-size:13px;font-weight:800;text-align:center;color:#6f7fa8}
+.hint{display:none;margin:0;font-size:15px;font-weight:900;text-align:center;color:#3d4f7c;background:var(--butter);border:3px solid var(--line);border-radius:14px;padding:8px 10px;box-shadow:0 3px 0 var(--line);animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(-3px)}}
 @media(hover:none){.hint{display:block}}
 .radio small{display:block;font-weight:600;font-size:13px;color:#55658f}
 
@@ -212,12 +214,12 @@ footer h2{font-size:clamp(26px,4vw,36px)}
     <div class="receipt" id="receipt" aria-live="polite"><h4>YOUR RECEIPT</h4><span class="stamp">ATE THE WHOLE MENU!</span>
       <div class="rl" id="rlines"><div><span>nothing yet...</span></div></div>
       <div class="tot"><span id="rcount">0 snacks</span><span>$0.00</span></div></div>
+    <p class="hint">&#128241; on your phone? tap the pink button TWICE to start the song &#9835;</p>
     <div class="ipod" id="ipod">
       <div class="ipscreen"><div class="ipmenu"><div class="ipbar"><span>Now Playing</span><span class="batt" aria-hidden="true"></span></div>
-        <div class="ipnow"><span class="grille" aria-hidden="true"></span><div><b id="rl">Void</b><small id="rs">The Neighbourhood</small></div><em>press the pink button to play</em></div></div><div id="yt"></div></div>
+        <div class="ipnow"><strong class="iptag">play my favorite song while you snack</strong><span class="grille" aria-hidden="true"></span><div><b id="rl">Void</b><small id="rs">The Neighbourhood</small></div></div></div><div id="yt"></div></div>
       <div class="wheel"><button class="wb menu" id="ipmenu" aria-label="Restart the song">MENU</button><button class="wb prev" id="ipprev" aria-label="Back 10 seconds">&#9198;</button><button class="wb next" id="ipnext" aria-label="Forward 10 seconds">&#9197;</button><button class="wb pp" id="ippp" aria-label="Play or pause">&#9654;&#10074;&#10074;</button><button class="center" id="radio" aria-label="Play my favorite song, Void by The Neighbourhood" aria-pressed="false"></button></div>
     </div>
-    <p class="hint">on your phone? tap the pink button twice to start the song</p>
   </div>
 
   <div class="tray" id="tray" aria-label="Snack tray"></div>
