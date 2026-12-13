@@ -358,7 +358,7 @@ const SLOTS=[
   {t:'Beli',d:'@hangryangelina',u:'https://beliapp.co/profile/hangryangelina'},
   {t:'Food Instagram',d:'@phatangelina',u:'https://www.instagram.com/phatangelina/'}]},
 {c:'C2',s:'potato',n:'Coming Soon',f:'Japanese Sweet Potato',out:1},
-{c:'C3',s:'dimsum',n:'Guestbook',f:'Dim Sum',t:'Guestbook',gb:1,d:'Leave a little note! It shows up here once I read it.'},
+{c:'C3',s:'dimsum',n:'Guestbook',f:'Dim Sum',t:'Guestbook',gb:1,d:'Leave a little note! It pops up on the wall in a few minutes.'},
 {c:'C4',s:'salmon',n:'Food Recs',f:'Salmon',t:'Feed Me',rec:1,d:'Where should I eat next? Tell me your favorite spot and what to order. It comes straight to me.'}
 ];
 
@@ -474,7 +474,7 @@ const mine=()=>{try{return JSON.parse(localStorage.getItem('gb-mine')||'[]')}cat
 let gbNotes=null;
 function gbDraw(){const w=$('#wall');if(!w)return;
   const ok=gbNotes||[],seen=new Set(ok.map(n=>n[0]+'|'+n[1]));
-  const pend=mine().filter(n=>!seen.has(n[0]+'|'+n[1])).map(n=>`<li class="pend"><p>${esc(n[1])}</p><small>${esc(n[0])} · waiting for Angelina to read it</small></li>`);
+  const pend=mine().filter(n=>!seen.has(n[0]+'|'+n[1])).map(n=>`<li class="pend"><p>${esc(n[1])}</p><small>${esc(n[0])} · posting in a few minutes</small></li>`);
   const pub=ok.map(n=>`<li><p>${esc(n[1])}</p><small>${esc(n[0])}</small></li>`);
   w.innerHTML=pend.concat(pub).join('')||(gbNotes?'<li><small>no notes yet. be the first!</small></li>':'<li><small>loading notes...</small></li>');}
 function gbInit(){gbDraw();
@@ -485,7 +485,7 @@ function gbInit(){gbDraw();
     $('#gbm').textContent='pinning...';
     fetch(GB_FORM,{method:'POST',mode:'no-cors',body:b}).then(()=>{
       localStorage.setItem('gb-mine',JSON.stringify(mine().concat([[n,t]]).slice(-10)));
-      $('#gbf').reset();$('#gbm').textContent='thank you! your note shows up once Angelina reads it.';gbDraw();
+      $('#gbf').reset();$('#gbm').textContent='thank you! your note pops up on the wall in a few minutes.';gbDraw();
     }).catch(()=>{$('#gbm').textContent='hmm, that did not go through. try again?'});});}
 // surprise lever: shakes the machine and vends a random snack
 $('#lever').addEventListener('click',()=>{
