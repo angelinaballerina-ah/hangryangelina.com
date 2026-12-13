@@ -184,6 +184,7 @@ nav a:not(.logo){font-weight:800;text-decoration:none;padding:8px 4px;min-height
 .jh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}.jh b{font-size:17px}.jh span{font-size:13px;font-weight:800;color:#6f7fa8}
 .jc{font-weight:800;color:#c0708f;font-size:14px;margin:2px 0 6px}
 .jobs ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.5}.jobs ul li{margin:3px 0}
+.jq{margin:8px 0 0;background:#fbe9ef;border-radius:12px;padding:8px 12px;font-size:14.5px;font-style:italic}.jq cite{display:block;font-style:normal;font-weight:800;font-size:12.5px;color:#6f7fa8;margin-top:4px}
 .lockpdf{width:100%;height:70vh;min-height:420px;border:2px solid #e8cfd8;border-radius:14px;background:#fff;margin:0 0 10px}
 .lockdl{display:inline-flex;align-items:center;min-height:44px;font-weight:900;margin:0 0 14px}
 .gbmsg{font-size:14px;font-weight:800;color:#6f7fa8;min-height:1em;margin:0}
@@ -320,6 +321,7 @@ const SLOTS=[
    'Built and optimized automated customer journeys and lead-management workflows for real client accounts, contributing to improvement in lead response time',
    'Collaborated with entrepreneurs and business owners to identify operational inefficiencies and implement technology-driven solutions using HighLevel\'s platform',
    'Applied sales, marketing strategy, and product development principles to support SaaS adoption and revenue growth']},
+  {co:'Self-employed',role:'Private Swim Coach',dates:'Summers 2025 & 2026',b:[]},
   {co:'Highland Park High School',loc:'Dallas, TX',role:'Assistant Swim Coach',dates:'June 2025 – August 2025',b:[
    'Assisted head coaches in planning and running daily practices for swimmers ages 6–17, providing technique feedback and individual instruction',
    'Helped organize meets and manage practice groups, ensuring safe and efficient operations',
@@ -420,7 +422,7 @@ function openCard(o){
    ${o.items?`<ul class="items">${o.items.map(i=>`<li><b>${esc(i.t)}${i.p?`<span class="pill">${esc(i.p)}</span>`:''}${i.ph?'<span class="pill">placeholder</span>':''}</b>${i.d?(i.u?`<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.d)}</a>`:`<span>${esc(i.d)}</span>`):''}</li>`).join('')}</ul>`:''}
    ${o.sq?`<div class="sqgrid">${o.sq.map((x,n)=>`<button class="sqtile" data-sq="${n}"><b>${esc(x.t)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:''}</button>`).join('')}</div>`:''}
    ${o.proj?o.proj.map(projHTML).join(''):''}
-   ${o.jobs?`<ol class="jobs">${o.jobs.map(j=>`<li><div class="jh"><b>${esc(j.role)}${j.up?'<span class="pill">upcoming</span>':''}</b><span>${esc(j.dates)}</span></div><div class="jc">${esc(j.co)}${j.loc?` · ${esc(j.loc)}`:''}</div><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')}</ol>`:''}
+   ${o.jobs?`<ol class="jobs">${o.jobs.map(j=>`<li><div class="jh"><b>${esc(j.role)}${j.up?'<span class="pill">upcoming</span>':''}</b><span>${esc(j.dates)}</span></div><div class="jc">${esc(j.co)}${j.loc?` · ${esc(j.loc)}`:''}</div>${j.b.length?`<ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${j.q?j.q.map(q=>`<blockquote class="jq">“${esc(q.t)}”<cite>${esc(q.by)}</cite></blockquote>`).join(''):''}</li>`).join('')}</ol>`:''}
    ${o.gb?gbHTML():''}
    ${o.rec?recHTML():''}
    ${o.lock?lockHTML():''}
