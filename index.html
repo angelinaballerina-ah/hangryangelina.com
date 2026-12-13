@@ -173,6 +173,7 @@ nav a:not(.logo){font-weight:800;text-decoration:none;padding:8px 4px;min-height
 .proj p{margin:0 0 8px;font-size:15px;line-height:1.5}.proj .tech{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px;padding:0;list-style:none}
 .proj .tech li{background:#fbe9ef;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800}
 .proj a{font-weight:900}
+.pvid{grid-column:1/-1;margin:4px 0 0}.pvid video{width:100%;aspect-ratio:16/9;border-radius:12px;background:#0d2a5c;display:block}.pvid figcaption{font-size:13px;font-weight:800;color:#6f7fa8;margin-top:6px}
 @media(max-width:560px){.proj{grid-template-columns:1fr}.proj img{max-width:180px}}
 .sgh{margin:4px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#6f7fa8}
 .tech.sk{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
@@ -298,7 +299,7 @@ const SLOTS=[
   d:'A Chrome extension that helps you stay focused while you study. It uses your webcam to notice when you look away or go idle, can read your heart rate, and nudges you with a notification or a text when it\'s time to refocus or take a break.',
   role:'I built the extension: the popup where you give camera consent, turn tracking on and off, set your inactivity limit, and add your resting heart rate, plus its design. My teammate built the webcam tracking backend.',
   tech:['JavaScript','Chrome Extensions','Node.js','WebSockets','SmartSpectra SDK'],
-  u:'https://github.com/timoslater/hackrice16'},
+  u:'https://github.com/timoslater/hackrice16',vid:'vid/presence-demo.mp4',poster:'vid/presence-demo.jpg',vcap:'Our HackRice 16 demo video'},
   {t:'Ange & Co.',tag:'Founder · AI automation agency',img:'img/angeco.jpg',
   d:'My own agency that builds done-for-you growth systems for local businesses: an AI phone receptionist that answers 24/7 and books appointments, missed-call text-back, automated follow-ups and review requests, and landing pages that turn visitors into customers.',
   role:'I started it and run it. I designed the website, set up the services, and build the automation systems for local business owners.',
@@ -386,7 +387,7 @@ function vend(c){
 let last=null;
 function projHTML(x){return `<article class="proj"><img src="${esc(x.img)}" alt="${esc(x.t)} screenshot" loading="lazy"><div>
    <h4>${esc(x.t)}</h4><div class="ptag">${esc(x.tag)}</div><p>${esc(x.d)}</p><p><b>My part:</b> ${esc(x.role)}</p>
-   <ul class="tech">${x.tech.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.ul||'see the code on GitHub')} ↗</a></div></article>`;}
+   <ul class="tech">${x.tech.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.ul||'see the code on GitHub')} ↗</a></div>${x.vid?`<figure class="pvid"><video src="${esc(x.vid)}" poster="${esc(x.poster)}" controls playsinline preload="none"></video><figcaption>${esc(x.vcap||'')}</figcaption></figure>`:''}</article>`;}
 function openCard(o){
   last=document.activeElement;
   $('#card').innerHTML=`<div class="lab" style="background:#fbe9ef"><span class="snack">${art(o)}</span>
