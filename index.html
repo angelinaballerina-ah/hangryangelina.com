@@ -313,7 +313,9 @@ const SLOTS=[
   u:'https://angecoagency.com/',ul:'visit angecoagency.com'}]},
 {c:'A2',s:'penne',n:'Case Studies',f:'Penne Alla Vodka',t:'Case Studies',empty:1},
 {c:'A3',s:'steak',n:'Experience',f:'Steak',t:'Experience',
- jobs:[{co:'GoHighLevel',loc:'Dallas, TX',role:'Entrepreneurial Intern',dates:'May 2026 – July 2026',b:[
+ jobs:[{co:'Amazon · Rice Owl Edge Externship',role:'Product Management Extern',dates:'January 2027',up:1,b:[
+   'Learning how product decisions get made from a Senior Product Manager at Amazon. More once I\'ve done it.']},
+  {co:'GoHighLevel',loc:'Dallas, TX',role:'Entrepreneurial Intern',dates:'May 2026 – July 2026',b:[
    'Selected for a SaaS growth-focused internship with a 1% acceptance rate, gaining hands-on exposure to CRM technology, automation, and business development',
    'Built and optimized automated customer journeys and lead-management workflows for real client accounts, contributing to improvement in lead response time',
    'Collaborated with entrepreneurs and business owners to identify operational inefficiencies and implement technology-driven solutions using HighLevel\'s platform',
@@ -418,7 +420,7 @@ function openCard(o){
    ${o.items?`<ul class="items">${o.items.map(i=>`<li><b>${esc(i.t)}${i.p?`<span class="pill">${esc(i.p)}</span>`:''}${i.ph?'<span class="pill">placeholder</span>':''}</b>${i.d?(i.u?`<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.d)}</a>`:`<span>${esc(i.d)}</span>`):''}</li>`).join('')}</ul>`:''}
    ${o.sq?`<div class="sqgrid">${o.sq.map((x,n)=>`<button class="sqtile" data-sq="${n}"><b>${esc(x.t)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:''}</button>`).join('')}</div>`:''}
    ${o.proj?o.proj.map(projHTML).join(''):''}
-   ${o.jobs?`<ol class="jobs">${o.jobs.map(j=>`<li><div class="jh"><b>${esc(j.role)}</b><span>${esc(j.dates)}</span></div><div class="jc">${esc(j.co)} · ${esc(j.loc)}</div><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')}</ol>`:''}
+   ${o.jobs?`<ol class="jobs">${o.jobs.map(j=>`<li><div class="jh"><b>${esc(j.role)}${j.up?'<span class="pill">upcoming</span>':''}</b><span>${esc(j.dates)}</span></div><div class="jc">${esc(j.co)}${j.loc?` · ${esc(j.loc)}`:''}</div><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')}</ol>`:''}
    ${o.gb?gbHTML():''}
    ${o.rec?recHTML():''}
    ${o.lock?lockHTML():''}
