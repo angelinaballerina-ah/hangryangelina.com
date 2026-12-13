@@ -434,7 +434,7 @@ function openCard(o){
   if(o.gb)gbInit();
   if(o.rec)recInit();
   if(o.lock)lockInit();
-  $('#close').focus();
+  $('#close').focus({preventScroll:true});$('#card').scrollTop=0;
   msg.textContent='ENJOY!';
 }
 
