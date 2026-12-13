@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hangry Angelina</title>
-<meta name="claude:search" content="A playful personal portfolio drawn as a pastel pink vending machine stocked with favourite foods. Visitors punch a code or tap a snack such as projects, case studies or about me; it drops into the tray and opens as a card. A snack receipt, a tip jar and a little radio plays a favourite song. Soft ballet pink, lavender, mint and butter with doodled food.">
+<meta name="claude:search" content="A playful personal portfolio drawn as a pastel pink vending machine stocked with favourite foods. Visitors punch a code or tap a snack such as projects, case studies or about me; it drops into the tray and opens as a card. A snack receipt, a tip jar and a pink iPod plays a favourite song. Soft ballet pink, lavender, mint and butter with doodled food.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Nunito:wght@400;600;800;900&family=Gochi+Hand&family=VT323&display=swap" rel="stylesheet">
 <style>
@@ -89,19 +89,29 @@ nav a:not(.logo){font-weight:800;text-decoration:none;padding:8px 4px;min-height
 @keyframes stamp{from{transform:rotate(-14deg) scale(2);opacity:0}}
 
 .radio{display:flex;align-items:center;gap:12px;background:var(--sky);border:3px solid var(--line);border-radius:16px;padding:10px 12px;min-height:64px;font-weight:900;font-size:15px;line-height:1.25;text-decoration:none;color:#3d4f7c}
-.radio:hover .grille{transform:rotate(40deg)}
+.wheel:hover .grille{transform:rotate(40deg)}
 .grille::after{content:"";position:absolute;inset:4px;border-radius:50%;background:linear-gradient(135deg,transparent 40%,#ffffff40 48%,transparent 56%)}
 .grille{flex:none;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,#fff 0 7%,#f4b6c6 8% 26%,#2f2530 27% 34%,#4a3d48 35% 37%,#2f2530 38% 52%,#4a3d48 53% 55%,#2f2530 56% 72%,#4a3d48 73% 75%,#2f2530 76%);border:2px solid var(--line);box-shadow:inset 6px -6px 0 -4px #ffffff22;transition:transform .3s;position:relative}
-.tv{position:relative;margin-top:26px;background:linear-gradient(160deg,#fbe3ea,#f4c4d2);border:3px solid var(--line);border-radius:22px;padding:12px 12px 12px 12px;display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:8px;align-items:center;box-shadow:0 5px 0 var(--line)}
-.tv[hidden]{display:none}
-.tv::before,.tv::after{content:"";position:absolute;top:-24px;width:3px;height:30px;background:var(--line);border-radius:3px}
-.tv::before{left:44%;transform:rotate(-28deg)}.tv::after{left:52%;transform:rotate(28deg)}
-.screen-wrap{border:3px solid var(--line);border-radius:14px;overflow:hidden;background:#3d4f7c;aspect-ratio:16/10;min-width:180px}
-.knobs{display:grid;gap:8px;justify-items:center}
-.knobs i{width:18px;height:18px;border-radius:50%;background:var(--lav);border:2px solid var(--line)}
-.knobs i+i{background:var(--mint)}
-.knobs b{width:16px;height:4px;border-radius:2px;background:var(--line);opacity:.5}
-.screen-wrap iframe{width:100%;height:100%;display:block;border:0}
+.ipod{position:relative;background:linear-gradient(160deg,#fbe3ea,#f2bccc);border:3px solid var(--line);border-radius:28px;padding:12px 12px 16px;box-shadow:0 5px 0 var(--line),inset 4px 4px 0 #ffffff80;display:flex;flex-direction:column;align-items:center;gap:14px}
+.ipscreen{width:100%;min-width:200px;height:200px;border:3px solid var(--line);border-radius:12px;overflow:hidden;background:#eef5fd;position:relative}
+.ipscreen iframe{width:100%;height:100%;display:block;border:0}
+.ipscreen #yt{display:none}.ipod.loaded #yt{display:block}.ipod.loaded .ipmenu{display:none}
+.ipmenu{height:100%;display:flex;flex-direction:column;font-size:13px}
+.ipbar{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#fff,#dde7f6);border-bottom:2px solid #c3cfe8;padding:3px 8px;font-weight:900;font-size:12px}
+.batt{width:20px;height:9px;border:2px solid var(--line);border-radius:2px;background:linear-gradient(90deg,var(--mint) 70%,transparent 0)}
+.ipnow{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:8px}
+.ipnow .grille{width:84px;height:84px}
+.ipnow b{display:block;font-size:17px}.ipnow small{display:block;font-weight:700;color:#55658f}
+.ipnow em{font-style:normal;font-size:12px;font-weight:800;color:#c27b93}
+.wheel{position:relative;width:156px;height:156px;border-radius:50%;background:#fffafb;border:3px solid var(--line);box-shadow:inset 0 -4px 0 #f1dbe3}
+.wheel .wb{position:absolute;background:none;border:0;font-weight:900;font-size:13px;color:#7d8fbf;min-width:44px;min-height:44px;cursor:pointer;letter-spacing:.05em}
+.wheel .wb:hover,.wheel .wb:focus-visible{color:#3d4f7c}
+.wb.menu{top:2px;left:50%;transform:translateX(-50%)}
+.wb.pp{bottom:2px;left:50%;transform:translateX(-50%);font-size:12px}
+.wb.prev{left:2px;top:50%;transform:translateY(-50%)}
+.wb.next{right:2px;top:50%;transform:translateY(-50%)}
+.wheel .center{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--body);border:3px solid var(--line);cursor:pointer;box-shadow:inset 0 3px 0 #ffffff90}
+.wheel .center:active{transform:scale(.94)}
 .playing .grille{animation:spin 3s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .radio{width:100%;text-align:left}
@@ -206,12 +216,12 @@ footer h2{font-size:clamp(26px,4vw,36px)}
     <div class="receipt" id="receipt" aria-live="polite"><h4>YOUR RECEIPT</h4><span class="stamp">ATE THE WHOLE MENU!</span>
       <div class="rl" id="rlines"><div><span>nothing yet...</span></div></div>
       <div class="tot"><span id="rcount">0 snacks</span><span>$0.00</span></div></div>
-    <button class="radio" id="radio" aria-pressed="false">
-      <span class="grille" aria-hidden="true"></span>
-      <span><span id="rl">play my favorite song while you snack</span><small id="rs">Void · The Neighbourhood</small></span>
-    </button>
-    <p class="hint">on your phone? tap twice to start the song</p>
-    <div class="tv" id="tv" hidden><div class="screen-wrap"><div id="yt"></div></div><div class="knobs" aria-hidden="true"><i></i><i></i><b></b><b></b></div></div>
+    <div class="ipod" id="ipod">
+      <div class="ipscreen"><div class="ipmenu"><div class="ipbar"><span>Now Playing</span><span class="batt" aria-hidden="true"></span></div>
+        <div class="ipnow"><span class="grille" aria-hidden="true"></span><div><b id="rl">Void</b><small id="rs">The Neighbourhood</small></div><em>press the pink button to play</em></div></div><div id="yt"></div></div>
+      <div class="wheel"><button class="wb menu" id="ipmenu" aria-label="Restart the song">MENU</button><button class="wb prev" id="ipprev" aria-label="Back 10 seconds">&#9198;</button><button class="wb next" id="ipnext" aria-label="Forward 10 seconds">&#9197;</button><button class="wb pp" id="ippp" aria-label="Play or pause">&#9654;&#10074;&#10074;</button><button class="center" id="radio" aria-label="Play my favorite song, Void by The Neighbourhood" aria-pressed="false"></button></div>
+    </div>
+    <p class="hint">on your phone? tap the pink button twice to start the song</p>
   </div>
 
   <div class="tray" id="tray" aria-label="Snack tray"></div>
@@ -398,17 +408,19 @@ drawCoins();
 // radio: plays Void through YouTube's official player, which keeps going while you scroll
 let yt=null,on=false,loading=false;
 const VID='agdObcVqqMU';
-function setRadio(p){on=p;$('#machine').classList.toggle('playing',p);$('#radio').setAttribute('aria-pressed',p);
-  $('#rl').textContent=p?'now playing: Void':'play my favorite song while you snack';
-  $('#rs').textContent=p?'The Neighbourhood · tap to pause':'Void · The Neighbourhood';}
-$('#radio').addEventListener('click',()=>{
+function setRadio(p){on=p;$('#machine').classList.toggle('playing',p);$('#radio').setAttribute('aria-pressed',p);}
+function toggleSong(){
   if(yt&&yt.playVideo){on?yt.pauseVideo():yt.playVideo();return;}
-  if(loading)return;loading=true;$('#tv').hidden=false;$('#rs').textContent='tuning in...';
+  if(loading)return;loading=true;$('#ipod').classList.add('loaded');
   window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{videoId:VID,playerVars:{autoplay:1,playsinline:1,rel:0},
     events:{onReady:e=>e.target.playVideo(),onStateChange:e=>setRadio(e.data===1||e.data===3)}});};
   const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';
   sc.onerror=()=>{location.href='https://www.youtube.com/watch?v='+VID;};document.head.appendChild(sc);
-});
+}
+$('#radio').addEventListener('click',toggleSong);$('#ippp').addEventListener('click',toggleSong);
+const seek=d=>{if(yt&&yt.getCurrentTime)yt.seekTo(Math.max(0,yt.getCurrentTime()+d),true);else toggleSong();};
+$('#ipprev').addEventListener('click',()=>seek(-10));$('#ipnext').addEventListener('click',()=>seek(10));
+$('#ipmenu').addEventListener('click',()=>{if(yt&&yt.seekTo){yt.seekTo(0,true);yt.playVideo();}else toggleSong();});
 }
 </script>
 </body>
