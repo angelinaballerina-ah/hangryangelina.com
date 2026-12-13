@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hangry Angelina</title>
-<meta name="claude:search" content="A playful personal portfolio drawn as a pastel pink vending machine stocked with favourite foods. Visitors punch a code or tap a snack such as projects, case studies or about me; it drops into the tray and opens as a card. A snack receipt, a craving sign, a tip jar and a little radio plays a favourite song. Soft ballet pink, lavender, mint and butter with doodled food.">
+<meta name="claude:search" content="A playful personal portfolio drawn as a pastel pink vending machine stocked with favourite foods. Visitors punch a code or tap a snack such as projects, case studies or about me; it drops into the tray and opens as a card. A snack receipt, a tip jar and a little radio plays a favourite song. Soft ballet pink, lavender, mint and butter with doodled food.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Nunito:wght@400;600;800;900&family=Gochi+Hand&family=VT323&display=swap" rel="stylesheet">
 <style>
@@ -69,9 +69,6 @@ nav a:not(.logo){font-weight:800;text-decoration:none;padding:8px 4px;min-height
 .keys .go{background:var(--lav)}
 .keys .wide{grid-column:span 2}
 
-.crave{background:var(--butter);border:3px solid var(--line);border-radius:14px;padding:8px 12px;font-size:14px;transform:rotate(-1.5deg);box-shadow:0 4px 0 var(--line)}
-.crave small{display:block;font-weight:900;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6f7fa8}
-.crave b{font-family:'Gochi Hand',cursive;font-weight:400;font-size:21px;line-height:1.1}
 .receipt{position:relative;background:#fff;border:2px solid var(--line);border-bottom:0;padding:10px 12px 14px;font-family:VT323,monospace;font-size:18px;line-height:1.05;color:#4d5a80;-webkit-mask:radial-gradient(circle at 6px 100%,#0000 5px,#000 5.5px) -6px 0/12px 100% repeat-x}
 .receipt h4{margin:0 0 2px;font:inherit;font-size:20px;text-align:center;letter-spacing:2px}
 .receipt .rl{border-top:2px dashed #c9d3ea;margin-top:6px;padding-top:4px;min-height:22px}
@@ -196,7 +193,6 @@ footer h2{font-size:clamp(26px,4vw,36px)}
   <div class="panel">
     <div class="screen" aria-live="polite"><span id="msg">ENTER CODE</span><b id="code">_ _</b></div>
     <div class="keys" id="keys"></div>
-    <div class="crave"><small>currently craving</small><b id="crave">crab rangoon, always</b></div>
     <div class="receipt" id="receipt" aria-live="polite"><h4>YOUR RECEIPT</h4><span class="stamp">ATE THE WHOLE MENU!</span>
       <div class="rl" id="rlines"><div><span>nothing yet...</span></div></div>
       <div class="tot"><span id="rcount">0 snacks</span><span>$0.00</span></div></div>
