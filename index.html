@@ -188,7 +188,10 @@ nav a:not(.logo){font-weight:800;text-decoration:none;padding:8px 4px;min-height
 .pola figcaption{text-align:center;font-size:17px;color:#b0708a;padding-top:4px;min-height:22px}
 .sqintro{font-size:18px;font-weight:800;background:#fbe9ef;border-radius:14px;padding:10px 12px}
 .sqmain h4{margin:14px 0 6px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#6f7fa8}
-.hl{margin:0;padding-left:20px;display:grid;gap:4px}
+.evs{display:grid;gap:12px}
+.ev{margin:0;background:#fff;border:2px solid #e8cfd8;border-radius:14px;padding:8px}
+.ev video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#cfe3f7}
+.ev figcaption{font-size:14px;padding:6px 4px 2px}.ev b{display:block;font-size:16px}
 @media(max-width:700px){.sqpage{grid-template-columns:1fr}.polas{grid-template-columns:repeat(2,1fr);gap:12px}.polas:last-child{order:3}}
 .close{border:3px solid var(--line);background:var(--body);border-radius:99px;padding:8px 20px;font-weight:900;min-height:44px;color:#3d4f7c}
 
@@ -293,7 +296,7 @@ const SLOTS=[
 {c:'C2',s:'fries',n:'Sidequests',f:"Chester's Hot Fries",t:'Sidequests',d:'My hobbies, aka the things I do outside of class. Pick one.',
  sq:[{k:'swim',t:'Swimming',
   intro:"I've been competitively swimming for over a decade. I committed to swim at Rice University. Before that, Highland Park High School and the Dallas Mustangs.",
-  hi:['Committed to swim backstroke at Rice University','UIL Region 2-6A champion in the 100 back','5th at the UIL 6A State Championship','Made the state final in 2022 and 2023','Swam at Winter Juniors West in 2024','USA Swimming Scholastic All-America'],
+  ev:[{t:'50 Backstroke',lane:3,src:'vid/50-back.mp4',poster:'vid/50-back.jpg'},{t:'100 Backstroke',lane:4,src:'vid/100-back.mp4',poster:'vid/100-back.jpg'}],
   links:[{t:'Rice Commitment',d:'SwimSwam',u:'https://swimswam.com/rice-university-picks-up-verbal-commitment-from-backstroker-angelina-huang-2025/'},
    {t:'Meet Record At TISCA (55.07)',d:'Scots Illustrated · Nov 2024',u:'https://www.scotsillustrated.com/news/97552'},
    {t:'District Record (56.86)',d:'Jesuit Rangers · Jan 2023',u:'https://jesuitrangers.org/news/2023/1/28/swimming-and-diving-jesuit-sends-10-swimmers-to-regionals-set-two-district-meet-records.aspx'},
@@ -438,7 +441,7 @@ function openSq(o,x){
    <div><span class="code">${o.c} · ${esc(o.t)}</span><h3 id="ct">${esc(x.t)}</h3></div></div>
    <div class="body sqpage"><div class="polas">${L.join('')}</div><div class="sqmain">
    <p class="sqintro">${esc(x.intro)}</p>
-   <h4>Highlights</h4><ul class="hl">${x.hi.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>
+   <h4>My Favorite Events</h4><div class="evs">${x.ev.map(v=>`<figure class="ev"><video src="${esc(v.src)}" poster="${esc(v.poster)}" controls muted playsinline preload="none"></video><figcaption><b>${esc(v.t)}</b> I'm in lane ${v.lane}, the light green suit</figcaption></figure>`).join('')}</div>
    <h4>In The News</h4><ul class="items">${x.links.map(i=>`<li><b>${esc(i.t)}</b><a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.d)}</a></li>`).join('')}</ul></div>
    <div class="polas">${Rt.join('')}</div></div>
    <div class="body" style="padding-top:0"><button class="close" id="sqback">back to sidequests</button> <button class="close" id="close">back to the machine</button></div>`;
