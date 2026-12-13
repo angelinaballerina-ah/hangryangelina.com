@@ -295,7 +295,12 @@ const SLOTS=[
   d:'A Chrome extension that helps you stay focused while you study. It uses your webcam to notice when you look away or go idle, can read your heart rate, and nudges you with a notification or a text when it\'s time to refocus or take a break.',
   role:'I built the extension: the popup where you give camera consent, turn tracking on and off, set your inactivity limit, and add your resting heart rate, plus its design. My teammate built the webcam tracking backend.',
   tech:['JavaScript','Chrome Extensions','Node.js','WebSockets','SmartSpectra SDK'],
-  u:'https://github.com/timoslater/hackrice16'}]},
+  u:'https://github.com/timoslater/hackrice16'},
+  {t:'Ange & Co.',tag:'Founder · AI automation agency',img:'img/angeco.jpg',
+  d:'My own agency that builds done-for-you growth systems for local businesses: an AI phone receptionist that answers 24/7 and books appointments, missed-call text-back, automated follow-ups and review requests, and landing pages that turn visitors into customers.',
+  role:'I started it and run it. I designed the website, set up the services, and build the automation systems for local business owners.',
+  tech:['AI Voice Agents','Marketing Automation','Web Design','Entrepreneurship'],
+  u:'https://angecoagency.com/',ul:'visit angecoagency.com'}]},
 {c:'A2',s:'penne',n:'Case Studies',f:'Penne Alla Vodka',t:'Case Studies',empty:1},
 {c:'A3',s:'steak',n:'Experience',f:'Steak',t:'Experience',empty:1},
 {c:'A4',s:'rangoon',n:'Skills',f:'Crab Rangoon',t:'Skills',d:'Certifications',
@@ -374,7 +379,7 @@ function vend(c){
 let last=null;
 function projHTML(x){return `<article class="proj"><img src="${esc(x.img)}" alt="${esc(x.t)} screenshot" loading="lazy"><div>
    <h4>${esc(x.t)}</h4><div class="ptag">${esc(x.tag)}</div><p>${esc(x.d)}</p><p><b>My part:</b> ${esc(x.role)}</p>
-   <ul class="tech">${x.tech.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><a href="${esc(x.u)}" target="_blank" rel="noopener">see the code on GitHub ↗</a></div></article>`;}
+   <ul class="tech">${x.tech.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.ul||'see the code on GitHub')} ↗</a></div></article>`;}
 function openCard(o){
   last=document.activeElement;
   $('#card').innerHTML=`<div class="lab" style="background:#fbe9ef"><span class="snack">${art(o)}</span>
