@@ -185,7 +185,7 @@ nav a:not(.logo){font-weight:800;text-decoration:none;padding:8px 4px;min-height
 .pola:hover{transform:rotate(0) scale(1.04)}
 .pola svg{display:block;width:100%;aspect-ratio:1}
 .pola img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover;object-position:50% 20%}
-.pola figcaption{text-align:center;font-size:17px;color:#b0708a;padding-top:4px}
+.pola figcaption{text-align:center;font-size:17px;color:#b0708a;padding-top:4px;min-height:22px}
 .sqintro{font-size:18px;font-weight:800;background:#fbe9ef;border-radius:14px;padding:10px 12px}
 .sqmain h4{margin:14px 0 6px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#6f7fa8}
 .hl{margin:0;padding-left:20px;display:grid;gap:4px}
@@ -299,7 +299,7 @@ const SLOTS=[
    {t:'District Record (56.86)',d:'Jesuit Rangers · Jan 2023',u:'https://jesuitrangers.org/news/2023/1/28/swimming-and-diving-jesuit-sends-10-swimmers-to-regionals-set-two-district-meet-records.aspx'},
    {t:'Gold In Mansfield',d:'People Newspapers · Dec 2022',u:'https://www.peoplenewspapers.com/sports/2022/12/huang-zhu-lead-blue-wave-in-mansfield/'},
    {t:'Scholastic All-America',d:'North Texas Swimming',u:'https://www.gomotionapp.com/team/ntslsc/page/news/534501/north-texas-swimmers-make-waves-on-usa-swimming-scholastic-all-america-roster'}],
-  pics:[{src:'img/swim-rice.jpg',cap:'go owls',alt:'Angelina holding a Rice swim cap'},{src:'img/swim-champs.jpg',cap:'american champs!',alt:'Angelina and a teammate in American Champions hats'},{src:'img/swim-practice.jpg',cap:'practice laps',alt:'Swimmers doing laps in a pool'},{src:'img/swim-team.jpg',cap:'team photo day',alt:'Rice swim team photo'}]}]},
+  pics:[{src:'img/swim-rice.jpg',alt:'Angelina holding a Rice swim cap'},{src:'img/swim-champs.jpg',alt:'Angelina and a teammate in American Champions hats'},{src:'img/swim-practice.jpg',alt:'Swimmers doing laps in a pool'},{src:'img/swim-team.jpg',alt:'Rice swim team photo'}]}]},
 {c:'C3',s:'dimsum',n:'Guestbook',f:'Dim Sum',t:'Guestbook',gb:1,d:'Leave a little note! It shows up here once I read it.'},
 {c:'C4',s:'salmon',n:'Food Recs',f:'Salmon',t:'Feed Me',rec:1,d:'Where should I eat next? Tell me your favorite spot and what to order. It comes straight to me.'}
 ];
@@ -430,7 +430,7 @@ const POLA=[['#cfe3f7','race day',`<path d="M0 30h100M0 55h100M0 80h100" stroke=
  ['#fcefc0','medal',`<path d="M38 10l12 30 12-30" fill="none" stroke="#f2a7bf" stroke-width="7"/><circle cx="50" cy="58" r="20" fill="#f6d27a" stroke="#7d8fbf" stroke-width="4"/><path d="M50 48l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7Z" fill="#fff"/>`],
  ['#cdeee0','lane 4',`<rect x="18" y="20" width="64" height="60" rx="8" fill="#9fc3ea"/><text x="50" y="62" text-anchor="middle" font-size="34" font-weight="900" fill="#fff" font-family="Nunito,sans-serif">4</text>`]];
 function polaroid(x,n){const p=x.pics[n];const d=POLA[n%POLA.length];
-  return `<figure class="pola" style="--r:${[-6,5,-3,7][n%4]}deg">${p?`<img src="${esc(p.src)}" alt="${esc(p.alt||'')}" loading="lazy">`:`<svg viewBox="0 0 100 100" aria-hidden="true" style="background:${d[0]}">${d[2]}</svg>`}<figcaption class="hand">${esc(p?.cap||d[1])}</figcaption></figure>`;}
+  return `<figure class="pola" style="--r:${[-6,5,-3,7][n%4]}deg">${p?`<img src="${esc(p.src)}" alt="${esc(p.alt||'')}" loading="lazy">`:`<svg viewBox="0 0 100 100" aria-hidden="true" style="background:${d[0]}">${d[2]}</svg>`}<figcaption class="hand">${esc(p?(p.cap||''):d[1])}</figcaption></figure>`;}
 function openSq(o,x){
   const n=Math.max(4,x.pics.length),L=[],Rt=[];for(let i=0;i<n;i++)(i%2?Rt:L).push(polaroid(x,i));
   $('#card').classList.add('wide');
