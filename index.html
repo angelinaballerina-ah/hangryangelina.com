@@ -300,7 +300,8 @@ const SLOTS=[
 {c:'C2',s:'fries',n:'Sidequests',f:"Chester's Hot Fries",t:'Sidequests',d:'My hobbies, aka the things I do outside of class. Pick one.',
  sq:[{k:'swim',t:'Swimming',
   intro:"I've been competitively swimming for over a decade. I committed to swim at Rice University. Before that, Highland Park High School and the Dallas Mustangs.",
-  ev:[{t:'50 Backstroke',lane:3,src:'vid/50-back.mp4',poster:'vid/50-back.jpg'},{t:'100 Backstroke',lane:4,src:'vid/100-back.mp4',poster:'vid/100-back.jpg'}],
+  ev:[{t:'50 Backstroke',lane:3,src:'vid/50-back.mp4',poster:'vid/50-back.jpg'},{t:'100 Backstroke',lane:4,src:'vid/100-back.mp4',poster:'vid/100-back.jpg'},
+   {t:'100 Backstroke, Long Course',note:"I also love long course! I'm in lane 4, labeled Huang.",src:'vid/100-back-lc.mp4',poster:'vid/100-back-lc.jpg'}],
   links:[{t:'Rice Commitment',d:'SwimSwam',u:'https://swimswam.com/rice-university-picks-up-verbal-commitment-from-backstroker-angelina-huang-2025/'},
    {t:'Meet Record At TISCA (55.07)',d:'Scots Illustrated · Nov 2024',u:'https://www.scotsillustrated.com/news/97552'},
    {t:'District Record (56.86)',d:'Jesuit Rangers · Jan 2023',u:'https://jesuitrangers.org/news/2023/1/28/swimming-and-diving-jesuit-sends-10-swimmers-to-regionals-set-two-district-meet-records.aspx'},
@@ -464,7 +465,7 @@ function openSq(o,x){
    <div><span class="code">${o.c} · ${esc(o.t)}</span><h3 id="ct">${esc(x.t)}</h3></div></div>
    <div class="body sqpage"><div class="polas">${L.join('')}</div><div class="sqmain">
    <p class="sqintro">${esc(x.intro)}</p>
-   <h4>My Favorite Events</h4><div class="evs">${x.ev.map(v=>`<figure class="ev"><video src="${esc(v.src)}" poster="${esc(v.poster)}" controls muted playsinline preload="none"></video><figcaption><b>${esc(v.t)}</b> I'm in lane ${v.lane}, the light green suit</figcaption></figure>`).join('')}</div>
+   <h4>My Favorite Events</h4><div class="evs">${x.ev.map(v=>`<figure class="ev"><video src="${esc(v.src)}" poster="${esc(v.poster)}" controls muted playsinline preload="none"></video><figcaption><b>${esc(v.t)}</b> ${esc(v.note||`I'm in lane ${v.lane}, the light green suit`)}</figcaption></figure>`).join('')}</div>
    <h4>In The News</h4><ul class="items">${x.links.map(i=>`<li><b>${esc(i.t)}</b><a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.d)}</a></li>`).join('')}</ul></div>
    <div class="polas">${Rt.join('')}</div></div>
    <div class="body" style="padding-top:0"><button class="close" id="sqback">back to sidequests</button> <button class="close" id="close">back to the machine</button></div>`;
