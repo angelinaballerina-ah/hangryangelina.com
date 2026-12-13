@@ -174,6 +174,9 @@ nav a:not(.logo){font-weight:800;text-decoration:none;padding:8px 4px;min-height
 .proj .tech li{background:#fbe9ef;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800}
 .proj a{font-weight:900}
 @media(max-width:560px){.proj{grid-template-columns:1fr}.proj img{max-width:180px}}
+.sgh{margin:4px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#6f7fa8}
+.tech.sk{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.tech.sk li{background:#fbe9ef;border:2px solid #f2c9d6;border-radius:99px;padding:5px 12px;font-size:14px;font-weight:800}
 .lockpdf{width:100%;height:70vh;min-height:420px;border:2px solid #e8cfd8;border-radius:14px;background:#fff;margin:0 0 10px}
 .lockdl{display:inline-flex;align-items:center;min-height:44px;font-weight:900;margin:0 0 14px}
 .gbmsg{font-size:14px;font-weight:800;color:#6f7fa8;min-height:1em;margin:0}
@@ -303,7 +306,11 @@ const SLOTS=[
   u:'https://angecoagency.com/',ul:'visit angecoagency.com'}]},
 {c:'A2',s:'penne',n:'Case Studies',f:'Penne Alla Vodka',t:'Case Studies',empty:1},
 {c:'A3',s:'steak',n:'Experience',f:'Steak',t:'Experience',empty:1},
-{c:'A4',s:'rangoon',n:'Skills',f:'Crab Rangoon',t:'Skills',d:'Certifications',
+{c:'A4',s:'rangoon',n:'Skills',f:'Crab Rangoon',t:'Skills',
+ groups:[{g:'Languages',l:['Python','Java','C++','JavaScript','HTML & CSS']},
+  {g:'Tools',l:['Git & GitHub','Chrome Extensions','Node.js','Network Security','AI Voice Agents','Marketing Automation']},
+  {g:'Business',l:['Entrepreneurship','Web Design']}],
+ ih:'Certifications',
  items:[{t:'PCEP – Certified Entry-Level Python Programmer',d:'Python Institute · October 2024',u:'https://verify.openedg.org/?id=t9Dd.6Noz.xrxU'},
   {t:'IT Specialist – Network Security',d:'Certiport · April 2025',u:'https://www.credly.com/users/angelina-huang.1b870b55'}]},
 {c:'B1',s:'ribs',n:'Résumé',f:'Ribs',t:'Résumé',d:'🔒 Recruiters, enter the password from my application to unlock my résumé.',lock:1},
@@ -384,7 +391,8 @@ function openCard(o){
   last=document.activeElement;
   $('#card').innerHTML=`<div class="lab" style="background:#fbe9ef"><span class="snack">${art(o)}</span>
    <div><span class="code">${o.c} · ${esc(o.f)}</span><h3 id="ct">${esc(o.t)}</h3></div></div>
-   <div class="body"><p>${o.empty?"This shelf is being restocked. Check back soon!":esc(o.d)}</p>
+   <div class="body">${o.empty||o.d?`<p>${o.empty?"This shelf is being restocked. Check back soon!":esc(o.d)}</p>`:''}
+   ${o.groups?o.groups.map(x=>`<h4 class="sgh">${esc(x.g)}</h4><ul class="tech sk">${x.l.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`).join(''):''}${o.ih?`<h4 class="sgh">${esc(o.ih)}</h4>`:''}
    ${o.items?`<ul class="items">${o.items.map(i=>`<li><b>${esc(i.t)}${i.p?`<span class="pill">${esc(i.p)}</span>`:''}${i.ph?'<span class="pill">placeholder</span>':''}</b>${i.d?(i.u?`<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.d)}</a>`:`<span>${esc(i.d)}</span>`):''}</li>`).join('')}</ul>`:''}
    ${o.sq?`<div class="sqgrid">${o.sq.map((x,n)=>`<button class="sqtile" data-sq="${n}"><b>${esc(x.t)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:''}</button>`).join('')}</div>`:''}
    ${o.proj?o.proj.map(projHTML).join(''):''}
