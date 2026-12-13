@@ -186,12 +186,12 @@ nav a:not(.logo){font-weight:800;text-decoration:none;padding:8px 4px;min-height
 .jc{font-weight:800;color:#c0708f;font-size:14px;margin:2px 0 6px}
 .jobs ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.5}.jobs ul li{margin:3px 0}
 .jq{margin:8px 0 0;background:#fbe9ef;border-radius:12px;padding:8px 12px;font-size:14.5px;font-style:italic}.jq cite{display:block;font-style:normal;font-weight:800;font-size:12.5px;color:#6f7fa8;margin-top:4px}
-.cs{background:#fff;border:2px solid #e8cfd8;border-radius:16px;padding:16px 18px;margin:0 0 14px}
-.cs h4{margin:0;font-size:21px}.cs .ptag{font-size:13px;font-weight:800;color:#6f7fa8;margin:2px 0 10px}
-.cs .tldr{background:#fbe9ef;border-radius:12px;padding:10px 12px;font-weight:700;margin:0 0 6px}
-.cs h5{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#c0708f;margin:16px 0 6px}
-.cs p,.cs li{font-size:15px;line-height:1.55}.cs p{margin:0}.cs ul:not(.tech){margin:0;padding-left:18px}.cs ul:not(.tech) li{margin:4px 0}
-.cs .tech{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 12px;padding:0;list-style:none}.cs .tech li{background:#fbe9ef;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800}
+.cs{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;background:#fff;border:2px solid #e8cfd8;border-radius:16px;padding:16px;margin:0 0 14px;align-items:start}
+.cscov img{width:100%;display:block;border:1px solid #d9dfee;border-radius:8px;box-shadow:0 4px 0 #e8cfd8;transition:transform .15s}.cscov:hover img{transform:translateY(-3px) rotate(-1deg)}
+.cs h4{margin:0;font-size:22px}.cs .ptag{font-size:12px;font-weight:800;color:#6f7fa8;letter-spacing:.04em}.cssub{font-weight:800;color:#c0708f;margin:2px 0 8px!important}
+.cs p{margin:0 0 12px;font-size:15px;line-height:1.5}
+.pdfgo{display:inline-flex;align-items:center;text-decoration:none;background:#f9c9d8!important;margin:0 6px 6px 0}
+@media(max-width:560px){.cs{grid-template-columns:1fr}.cscov{max-width:220px}}
 .csgo{border:3px solid var(--line);background:var(--sky);border-radius:99px;padding:8px 16px;font-weight:900;min-height:44px;color:#3d4f7c;cursor:pointer;font:inherit;font-weight:900}
 .lockpdf{width:100%;height:70vh;min-height:420px;border:2px solid #e8cfd8;border-radius:14px;background:#fff;margin:0 0 10px}
 .lockdl{display:inline-flex;align-items:center;min-height:44px;font-weight:900;margin:0 0 14px}
@@ -326,33 +326,9 @@ const SLOTS=[
   tech:['AI Voice Agents','Marketing Automation','Web Design','Entrepreneurship'],
   u:'https://angecoagency.com/',ul:'visit angecoagency.com'}]},
 {c:'A2',s:'penne',n:'Case Studies',f:'Penne Alla Vodka',t:'Case Studies',
- cs:[{t:'Presence: Designing a Focus Tool People Can Trust',tag:'HackRice 16 · September 2026 · Chrome extension',
-  tldr:'A study-focus Chrome extension that uses your webcam locally to tell if you\'re actually at your desk. I built the front end: the toggles, the consent flow and the duration pickers.',
-  sec:[
-   {h:'The Problem',p:'A lot of students procrastinate or "doom scroll" when they\'re supposed to be studying. A lot of students also overwork themselves. We wanted one tool that balances both ends of that spectrum.'},
-   {h:'Who It\'s For',p:'Students studying at a laptop, us included. We built it because we live in that environment.'},
-   {h:'Key Decisions & Tradeoffs',l:[
-     ['Every consent is separate and opt-in.','Camera tracking, heart rate and texting are never bundled, and nothing turns on by default. Turning off camera consent automatically turns off everything that depends on it.'],
-     ['Locked, not hidden.','We worried about a "wall of switches" nobody wants to read. So everything stays grayed out until camera consent is on, instead of cutting features.'],
-     ['One popup instead of a separate window.','We first opened settings in their own window, but Chrome kept randomly failing to open it. We simplified everything into a single popup.'],
-     ['Instant save, no save button.','Flipping a toggle saves right away. The catch was making sure two changes at almost the same time didn\'t lose data.'],
-     ['Users set their own baseline.','Stress readings mean different things for different people, so users enter a resting heart rate to compare against. It balances automation with manual settings.'],
-     ['Two different timers.','Break reminders fire after too much continuous focus; the inactivity limit fires when you\'ve been away too long. That covers both the overworking and the procrastinating side.'],
-     ['Desk mode.','Looking down at notes still counts as present, so studying on paper isn\'t mistaken for a distraction.']]},
-   {h:'What Broke',l:[
-     ['The disappearing popup.','One button made the whole popup flash blank or scroll around. It turned out to be one small CSS mistake that took a while to track down.'],
-     ['The settings window.','Chrome kept failing to open it, which is why we moved to one popup.']]},
-   {h:'What I Learned',l:[
-     ['','Chrome extensions have quirks that only show up once you click around inside them, not from reading the code.'],
-     ['','A tiny CSS mistake can cause a bug that looks way worse than it is.'],
-     ['','Asking for consent clearly, and separately for each feature, matters as much as building the feature.']]},
-   {h:'What\'s Next',l:[
-     ['','Connect the real webcam and heart rate tracking to the toggles that are already built for them.'],
-     ['','Send real texts and notifications when someone hits their inactivity limit or break reminder.'],
-     ['','Show a summary after each session: focus time, breaks taken and how stressed you seemed.'],
-     ['','Weekly check-ins so students can spot patterns, like which days or times they struggle most.']]}],
-  tech:['HTML','CSS','JavaScript','Chrome Extensions','Presage SmartSpectra'],
-  see:'A1'}]},
+ cs:[{t:'Presence',sub:'Designing a consent-first focus tool for students',tag:'Product case study · HackRice 16 · September 2026',
+  tldr:'How we designed a study-focus Chrome extension around separate, opt-in consents: the problem, key decisions and tradeoffs, what broke, and what\'s next.',
+  pdf:'docs/presence-case-study.pdf',cover:'img/presence-cs-cover.jpg',see:'A1'}]},
 {c:'A3',s:'steak',n:'Experience',f:'Steak',t:'Experience',
  jobs:[{co:'Amazon · Rice Owl Edge Externship',role:'Product Management Extern',dates:'January 2027',up:1,b:[
    'Learning how product decisions get made from a Senior Product Manager at Amazon. More once I\'ve done it.']},
@@ -453,9 +429,9 @@ let last=null;
 function projHTML(x){return `<article class="proj"><div class="pside">${(x.imgs||[x.img]).map(i=>`<img src="${esc(i)}" alt="${esc(x.t)} screenshot" loading="lazy">`).join('')}${x.vid?`<figure class="pvid"><video src="${esc(x.vid)}" poster="${esc(x.poster)}" controls playsinline preload="none"></video><figcaption>${esc(x.vcap||'')}</figcaption></figure>`:''}</div><div>
    <h4>${esc(x.t)}</h4><div class="ptag">${esc(x.tag)}</div><p>${esc(x.d)}</p><p><b>My part:</b> ${esc(x.role)}</p>
    <ul class="tech">${x.tech.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${(x.links||[{u:x.u,ul:x.ul||'see the code on GitHub'}]).map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.ul)} ↗</a>`).join('<span class="lsep"> · </span>')}</div></article>`;}
-function csHTML(x){return `<article class="cs"><h4>${esc(x.t)}</h4><div class="ptag">${esc(x.tag)}</div><p class="tldr">${esc(x.tldr)}</p>
-   ${x.sec.map(z=>`<h5>${esc(z.h)}</h5>${z.p?`<p>${esc(z.p)}</p>`:`<ul>${z.l.map(([b,t])=>`<li>${b?`<b>${esc(b)}</b> `:''}${esc(t)}</li>`).join('')}</ul>`}`).join('')}
-   <ul class="tech">${x.tech.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${x.see?`<button class="csgo" data-open="${esc(x.see)}">see Presence in Projects (demo video + code) →</button>`:''}</article>`;}
+function csHTML(x){return `<article class="cs"><a class="cscov" href="${esc(x.pdf)}" target="_blank" rel="noopener"><img src="${esc(x.cover)}" alt="First page of the ${esc(x.t)} case study"></a><div>
+   <div class="ptag">${esc(x.tag)}</div><h4>${esc(x.t)}</h4><p class="cssub">${esc(x.sub)}</p><p>${esc(x.tldr)}</p>
+   <a class="csgo pdfgo" href="${esc(x.pdf)}" target="_blank" rel="noopener">read the case study (PDF) ↗</a>${x.see?` <button class="csgo" data-open="${esc(x.see)}">see the project →</button>`:''}</div></article>`;}
 function openCard(o){
   last=document.activeElement;
   $('#card').innerHTML=`<div class="lab" style="background:#fbe9ef"><span class="snack">${art(o)}</span>
