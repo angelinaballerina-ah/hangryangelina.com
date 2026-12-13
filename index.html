@@ -280,7 +280,7 @@ const SLOTS=[
  items:[{t:'Email',d:'angelina.huang@rice.edu'},{t:'LinkedIn',d:'angelinahuang-',u:'https://www.linkedin.com/in/angelinahuang-'},{t:'Instagram',d:'@_angelina_huang_',u:'https://www.instagram.com/_angelina_huang_/'}]},
 {c:'C2',s:'fries',n:'Sidequests',f:"Chester's Hot Fries",t:'Sidequests',empty:1},
 {c:'C3',s:'dimsum',n:'Guestbook',f:'Dim Sum',t:'Guestbook',gb:1,d:'Leave a little note! It shows up here once I read it.'},
-{c:'C4',s:'salmon',n:'Food Recs',f:'Salmon',t:'Feed Me',rec:1,d:'What should I eat next? Send me your favorite dish and where to get it. It comes straight to me.'}
+{c:'C4',s:'salmon',n:'Food Recs',f:'Salmon',t:'Feed Me',rec:1,d:'Where should I eat next? Tell me your favorite spot and what to order. It comes straight to me.'}
 ];
 
 const $=s=>document.querySelector(s);
@@ -390,8 +390,8 @@ $('#lever').addEventListener('click',()=>{
 // food recs: private Google Form, only Angelina sees the answers
 const REC_FORM='https://docs.google.com/forms/d/e/1FAIpQLScWYeeyIVjZWaKI0LPhvBiM4p5pD7nM3f8_usKNCYR1slOpgg/formResponse';
 function recHTML(){return `<form class="gbf" id="recf">
-   <label for="rcd">what should I eat?</label><input id="rcd" maxlength="120" required>
-   <label for="rcw">where can I find it?</label><input id="rcw" maxlength="120">
+   <label for="rcd">where should I eat?</label><input id="rcd" maxlength="120" required>
+   <label for="rcw">what should I get from there?</label><input id="rcw" maxlength="120">
    <label for="rcn">your name (optional)</label><input id="rcn" maxlength="60" autocomplete="name">
    <button type="submit">send my rec</button><p class="gbmsg" id="rcm" role="status"></p></form>`;}
 function recInit(){$('#recf').addEventListener('submit',e=>{e.preventDefault();
