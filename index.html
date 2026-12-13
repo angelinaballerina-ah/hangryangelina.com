@@ -167,6 +167,13 @@ nav a:not(.logo){font-weight:800;text-decoration:none;padding:8px 4px;min-height
 .gbf textarea{min-height:84px;resize:vertical}
 .gbf input:focus,.gbf textarea:focus{outline:3px solid var(--sky);border-color:var(--line)}
 .gbf button{justify-self:start;border:3px solid var(--line);background:var(--mint);border-radius:99px;padding:8px 20px;font-weight:900;min-height:44px;color:#3d4f7c;cursor:pointer}
+.proj{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;background:#fff;border:2px solid #e8cfd8;border-radius:16px;padding:14px;margin:0 0 14px}
+.proj img{width:100%;border-radius:10px;border:2px solid #e8cfd8;display:block}
+.proj h4{margin:0;font-size:20px}.proj .ptag{font-size:13px;font-weight:800;color:#6f7fa8;margin:2px 0 8px}
+.proj p{margin:0 0 8px;font-size:15px;line-height:1.5}.proj .tech{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px;padding:0;list-style:none}
+.proj .tech li{background:#fbe9ef;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800}
+.proj a{font-weight:900}
+@media(max-width:560px){.proj{grid-template-columns:1fr}.proj img{max-width:180px}}
 .lockpdf{width:100%;height:70vh;min-height:420px;border:2px solid #e8cfd8;border-radius:14px;background:#fff;margin:0 0 10px}
 .lockdl{display:inline-flex;align-items:center;min-height:44px;font-weight:900;margin:0 0 14px}
 .gbmsg{font-size:14px;font-weight:800;color:#6f7fa8;min-height:1em;margin:0}
@@ -283,7 +290,12 @@ tenders:()=>{const st=(cx,cy,a,L,W,k)=>{let p='';for(let i=0;i<=72;i++){const th
 
 // slots: label = section, f = the food on it. ph marks placeholder content
 const SLOTS=[
-{c:'A1',s:'brisket',n:'Projects',f:'BBQ Brisket',t:'Projects',empty:1},
+{c:'A1',s:'brisket',n:'Projects',f:'BBQ Brisket',t:'Projects',d:'Things I\'ve built.',
+ proj:[{t:'Presence',tag:'HackRice 16 · September 2026',img:'img/presence.jpg',
+  d:'A Chrome extension that helps you stay focused while you study. It uses your webcam to notice when you look away or go idle, can read your heart rate, and nudges you with a notification or a text when it\'s time to refocus or take a break.',
+  role:'I built the extension: the popup where you give camera consent, turn tracking on and off, set your inactivity limit, and add your resting heart rate, plus its design. My teammate built the webcam tracking backend.',
+  tech:['JavaScript','Chrome Extensions','Node.js','WebSockets','SmartSpectra SDK'],
+  u:'https://github.com/timoslater/hackrice16'}]},
 {c:'A2',s:'penne',n:'Case Studies',f:'Penne Alla Vodka',t:'Case Studies',empty:1},
 {c:'A3',s:'steak',n:'Experience',f:'Steak',t:'Experience',empty:1},
 {c:'A4',s:'rangoon',n:'Skills',f:'Crab Rangoon',t:'Skills',d:'Certifications',
@@ -360,6 +372,9 @@ function vend(c){
   },550);
 }
 let last=null;
+function projHTML(x){return `<article class="proj"><img src="${esc(x.img)}" alt="${esc(x.t)} screenshot" loading="lazy"><div>
+   <h4>${esc(x.t)}</h4><div class="ptag">${esc(x.tag)}</div><p>${esc(x.d)}</p><p><b>My part:</b> ${esc(x.role)}</p>
+   <ul class="tech">${x.tech.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><a href="${esc(x.u)}" target="_blank" rel="noopener">see the code on GitHub ↗</a></div></article>`;}
 function openCard(o){
   last=document.activeElement;
   $('#card').innerHTML=`<div class="lab" style="background:#fbe9ef"><span class="snack">${art(o)}</span>
@@ -367,6 +382,7 @@ function openCard(o){
    <div class="body"><p>${o.empty?"This shelf is being restocked. Check back soon!":esc(o.d)}</p>
    ${o.items?`<ul class="items">${o.items.map(i=>`<li><b>${esc(i.t)}${i.p?`<span class="pill">${esc(i.p)}</span>`:''}${i.ph?'<span class="pill">placeholder</span>':''}</b>${i.d?(i.u?`<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.d)}</a>`:`<span>${esc(i.d)}</span>`):''}</li>`).join('')}</ul>`:''}
    ${o.sq?`<div class="sqgrid">${o.sq.map((x,n)=>`<button class="sqtile" data-sq="${n}"><b>${esc(x.t)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:''}</button>`).join('')}</div>`:''}
+   ${o.proj?o.proj.map(projHTML).join(''):''}
    ${o.gb?gbHTML():''}
    ${o.rec?recHTML():''}
    ${o.lock?lockHTML():''}
