@@ -178,6 +178,12 @@ nav a:not(.logo){font-weight:800;text-decoration:none;padding:8px 4px;min-height
 .sgh{margin:4px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#6f7fa8}
 .tech.sk{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
 .tech.sk li{background:#fbe9ef;border:2px solid #f2c9d6;border-radius:99px;padding:5px 12px;font-size:14px;font-weight:800}
+.jobs{list-style:none;margin:0 0 14px;padding:0 0 0 18px;border-left:3px dashed #f2c9d6;display:grid;gap:14px}
+.jobs>li{position:relative;background:#fff;border:2px solid #e8cfd8;border-radius:16px;padding:12px 14px}
+.jobs>li::before{content:'';position:absolute;left:-29px;top:16px;width:14px;height:14px;border-radius:50%;background:#f9c9d8;border:3px solid #7d8fbf}
+.jh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}.jh b{font-size:17px}.jh span{font-size:13px;font-weight:800;color:#6f7fa8}
+.jc{font-weight:800;color:#c0708f;font-size:14px;margin:2px 0 6px}
+.jobs ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.5}.jobs ul li{margin:3px 0}
 .lockpdf{width:100%;height:70vh;min-height:420px;border:2px solid #e8cfd8;border-radius:14px;background:#fff;margin:0 0 10px}
 .lockdl{display:inline-flex;align-items:center;min-height:44px;font-weight:900;margin:0 0 14px}
 .gbmsg{font-size:14px;font-weight:800;color:#6f7fa8;min-height:1em;margin:0}
@@ -306,7 +312,22 @@ const SLOTS=[
   tech:['AI Voice Agents','Marketing Automation','Web Design','Entrepreneurship'],
   u:'https://angecoagency.com/',ul:'visit angecoagency.com'}]},
 {c:'A2',s:'penne',n:'Case Studies',f:'Penne Alla Vodka',t:'Case Studies',empty:1},
-{c:'A3',s:'steak',n:'Experience',f:'Steak',t:'Experience',empty:1},
+{c:'A3',s:'steak',n:'Experience',f:'Steak',t:'Experience',
+ jobs:[{co:'GoHighLevel',loc:'Dallas, TX',role:'AI Engineer Intern',dates:'May 2026 – July 2026',b:[
+   'Selected for a SaaS growth-focused internship with a 1% acceptance rate, gaining hands-on exposure to CRM technology, automation, and business development',
+   'Built and optimized automated customer journeys and lead-management workflows for real client accounts, contributing to improvement in lead response time',
+   'Collaborated with entrepreneurs and business owners to identify operational inefficiencies and implement technology-driven solutions using HighLevel\'s platform',
+   'Applied sales, marketing strategy, and product development principles to support SaaS adoption and revenue growth']},
+  {co:'Highland Park High School',loc:'Dallas, TX',role:'Assistant Swim Coach',dates:'June 2025 – August 2025',b:[
+   'Assisted head coaches in planning and running daily practices for swimmers ages 6–17, providing technique feedback and individual instruction',
+   'Helped organize meets and manage practice groups, ensuring safe and efficient operations',
+   'Built leadership and communication skills through close collaboration with athletes, parents, and coaching staff']},
+  {co:'University Park Holmes Aquatic Center',loc:'Dallas, TX',role:'Lifeguard',dates:'May 2023 – September 2023',b:[
+   'Monitored pool activity to ensure guest safety and enforce facility rules; maintained CPR and first-aid readiness',
+   'Collaborated with staff to maintain a clean, safe, and organized aquatic environment']},
+  {co:'Baldo\'s Ice Cream & Coffee',loc:'Dallas, TX',role:'Server',dates:'June 2022 – August 2022',b:[
+   'Delivered customer service in a fast-paced environment while managing cash register transactions and closing balances',
+   'Worked collaboratively with coworkers to ensure smooth daily operations and a positive customer experience']}]},
 {c:'A4',s:'rangoon',n:'Skills',f:'Crab Rangoon',t:'Skills',
  groups:[{g:'Languages',l:['Python','Java','C++','JavaScript','HTML & CSS']},
   {g:'Tools',l:['Git & GitHub','Chrome Extensions','Node.js','Network Security','AI Voice Agents','Marketing Automation']},
@@ -397,6 +418,7 @@ function openCard(o){
    ${o.items?`<ul class="items">${o.items.map(i=>`<li><b>${esc(i.t)}${i.p?`<span class="pill">${esc(i.p)}</span>`:''}${i.ph?'<span class="pill">placeholder</span>':''}</b>${i.d?(i.u?`<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.d)}</a>`:`<span>${esc(i.d)}</span>`):''}</li>`).join('')}</ul>`:''}
    ${o.sq?`<div class="sqgrid">${o.sq.map((x,n)=>`<button class="sqtile" data-sq="${n}"><b>${esc(x.t)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:''}</button>`).join('')}</div>`:''}
    ${o.proj?o.proj.map(projHTML).join(''):''}
+   ${o.jobs?`<ol class="jobs">${o.jobs.map(j=>`<li><div class="jh"><b>${esc(j.role)}</b><span>${esc(j.dates)}</span></div><div class="jc">${esc(j.co)} · ${esc(j.loc)}</div><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')}</ol>`:''}
    ${o.gb?gbHTML():''}
    ${o.rec?recHTML():''}
    ${o.lock?lockHTML():''}
