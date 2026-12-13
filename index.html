@@ -167,6 +167,8 @@ nav a:not(.logo){font-weight:800;text-decoration:none;padding:8px 4px;min-height
 .gbf textarea{min-height:84px;resize:vertical}
 .gbf input:focus,.gbf textarea:focus{outline:3px solid var(--sky);border-color:var(--line)}
 .gbf button{justify-self:start;border:3px solid var(--line);background:var(--mint);border-radius:99px;padding:8px 20px;font-weight:900;min-height:44px;color:#3d4f7c;cursor:pointer}
+.lockpdf{width:100%;height:70vh;min-height:420px;border:2px solid #e8cfd8;border-radius:14px;background:#fff;margin:0 0 10px}
+.lockdl{display:inline-flex;align-items:center;min-height:44px;font-weight:900;margin:0 0 14px}
 .gbmsg{font-size:14px;font-weight:800;color:#6f7fa8;min-height:1em;margin:0}
 .wall{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
 .wall li{background:#fff;border:2px solid #e8cfd8;border-radius:14px;padding:10px 12px;transform:rotate(var(--r,0deg))}
@@ -287,7 +289,7 @@ const SLOTS=[
 {c:'A4',s:'rangoon',n:'Skills',f:'Crab Rangoon',t:'Skills',d:'Certifications',
  items:[{t:'PCEP – Certified Entry-Level Python Programmer',d:'Python Institute · October 2024',u:'https://verify.openedg.org/?id=t9Dd.6Noz.xrxU'},
   {t:'IT Specialist – Network Security',d:'Certiport · April 2025',u:'https://www.credly.com/users/angelina-huang.1b870b55'}]},
-{c:'B1',s:'ribs',n:'Résumé',f:'Ribs',t:'Résumé',empty:1},
+{c:'B1',s:'ribs',n:'Résumé',f:'Ribs',t:'Résumé',d:'🔒 Recruiters, enter the password from my application to unlock my résumé.',lock:1},
 {c:'B2',s:'potato',n:'About Me',f:'Japanese Sweet Potato',t:'About Me',empty:1},
 {c:'B3',s:'cookie',n:'Fun Facts',f:'Frosted Sugar Cookies',t:'Fun Facts',empty:1},
 {c:'B4',s:'tiramisu',n:'Coming Soon',f:'Tiramisu',out:1},
@@ -366,6 +368,7 @@ function openCard(o){
    ${o.sq?`<div class="sqgrid">${o.sq.map((x,n)=>`<button class="sqtile" data-sq="${n}"><b>${esc(x.t)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:''}</button>`).join('')}</div>`:''}
    ${o.gb?gbHTML():''}
    ${o.rec?recHTML():''}
+   ${o.lock?lockHTML():''}
    ${o.note?`<p class="note hand">${esc(o.note)}</p>`:''}
    ${o.ph?'<p class="ph">Placeholder. Your real content goes here.</p>':''}
    <button class="close" id="close">back to the machine</button></div>`;
@@ -374,9 +377,27 @@ function openCard(o){
   if(o.sq)$('#card').querySelectorAll('.sqtile').forEach(b=>b.addEventListener('click',()=>openSq(o,o.sq[+b.dataset.sq])));
   if(o.gb)gbInit();
   if(o.rec)recInit();
+  if(o.lock)lockInit();
   $('#close').focus();
   msg.textContent='ENJOY!';
 }
+
+// résumé lock: resume.enc is the PDF encrypted with AES-GCM (key from the password via PBKDF2).
+// The password is never stored on the site; without it the file is unreadable.
+function lockHTML(){return `<form class="gbf" id="lockf">
+   <label for="lockp">password</label><input id="lockp" type="password" autocomplete="off" required>
+   <button type="submit">unlock</button><p class="gbmsg" id="lockm" role="status"></p></form><div id="lockout"></div>`;}
+function lockInit(){const f=$('#lockf'),m=$('#lockm');
+  f.addEventListener('submit',async e=>{e.preventDefault();m.textContent='unwrapping...';
+    try{const r=await fetch('resume.enc',{cache:'no-store'});
+      if(!r.ok){m.textContent='my résumé is still being restocked. check back soon!';return}
+      const buf=new Uint8Array(await r.arrayBuffer()),salt=buf.slice(0,16),iv=buf.slice(16,28);
+      const base=await crypto.subtle.importKey('raw',new TextEncoder().encode($('#lockp').value),'PBKDF2',false,['deriveKey']);
+      const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+      let pdf;try{pdf=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,buf.slice(28))}catch{m.textContent="that's not it. check the password in my application.";return}
+      const url=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));
+      f.remove();$('#lockout').innerHTML=`<p class="gbmsg">unlocked! thanks for stopping by ♡</p><iframe class="lockpdf" title="Angelina Huang résumé" src="${url}"></iframe><a class="lockdl" href="${url}" download="Angelina-Huang-Resume.pdf">download my résumé</a>`;
+    }catch(err){m.textContent='something went wrong. try again?'}});}
 
 // guestbook: notes go to a Google Form; only ones Angelina marks "yes" show on the wall
 const GB_FORM='https://docs.google.com/forms/d/e/1FAIpQLSfh9F3TN3iEh72s07q44Q9xnaPw5G3t8SmGQ6p1ID8SCvPP6w/formResponse';
